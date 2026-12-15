@@ -29,6 +29,35 @@ export const INTAGLIO_CSS = `
 .intaglio-mark{padding:16px;border-radius:3px;background:var(--intaglio-plate);box-shadow:0 0 0 1px var(--intaglio-mark),0 1px 0 1px var(--intaglio-mark-hi),inset 0 1px 3px #0000000f}
 .intaglio-svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .intaglio-svg:focus-visible{outline:1px solid var(--intaglio-ink);outline-offset:6px}
+.intaglio-svg[data-live]{cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.intaglio-svg[data-dragging]{cursor:grabbing}
+.intaglio-controls{--at:0;--ui:#1c2024;--ui-track:#00000026;--ui-hover:#0000000f;--ui-panel:#fff;--ui-ring:#00000040;position:sticky;bottom:16px;z-index:1;display:grid;grid-template-columns:36px minmax(0,1fr) auto 40px;gap:12px;align-items:center;box-sizing:border-box;width:min(100%,560px);height:52px;margin:24px auto 0;padding:0 8px;border-radius:12px;background:var(--ui-panel);color:var(--ui);box-shadow:0 0 0 1px #0000000f,0 2px 4px #0000000d,0 8px 24px -8px #00000033;font:500 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.intaglio[data-theme="dark"] .intaglio-controls{--ui:#edeef0;--ui-track:#ffffff33;--ui-hover:#ffffff17;--ui-panel:#1c1d1f;--ui-ring:#ffffff52;box-shadow:0 0 0 1px #ffffff1a,0 8px 24px -8px #000}
+.intaglio-controls button{position:relative;display:grid;place-items:center;height:36px;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .12s ease-out,transform .12s ease-out}
+.intaglio-controls button::after{content:"";position:absolute;inset:-6px -2px}
+.intaglio-controls button:active{transform:scale(.96)}
+.intaglio-play svg{width:18px;height:18px;fill:currentColor}
+.intaglio-controls[data-playing="true"] .is-play,.intaglio-controls[data-playing="false"] .is-pause{display:none}
+.intaglio-slider{position:relative;height:44px}
+.intaglio-slider input{display:block;width:100%;height:100%;margin:0;background:none;cursor:pointer;touch-action:pan-y;-webkit-appearance:none;appearance:none;outline:0}
+.intaglio-slider input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(var(--ui),var(--ui)) 0/calc(10px + var(--at)*(100% - 20px)) 100% no-repeat,var(--ui-track)}
+.intaglio-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #00000024,0 2px 8px #00000040;transition:box-shadow .12s ease-out}
+.intaglio-slider input::-moz-range-track{height:4px;border-radius:4px;background:var(--ui-track)}
+.intaglio-slider input::-moz-range-progress{height:4px;border-radius:4px;background:var(--ui)}
+.intaglio-slider input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #00000024,0 2px 8px #00000040}
+.intaglio-slider input:is(:focus-visible,:active)::-webkit-slider-thumb{box-shadow:0 0 0 1px #00000024,0 0 0 5px var(--ui-ring)}
+.intaglio-slider input:is(:focus-visible,:active)::-moz-range-thumb{box-shadow:0 0 0 1px #00000024,0 0 0 5px var(--ui-ring)}
+.intaglio-controls output{box-sizing:border-box;text-align:right;white-space:nowrap}
+.intaglio-controls p{position:absolute;inset:0;display:grid;place-items:center;margin:0;line-height:1.3;text-align:center;pointer-events:none}
+.intaglio-controls p:empty{display:none}
+.intaglio-slider:has(p:not(:empty)) input{opacity:0}
+.intaglio-controls button:focus-visible{outline:2px solid var(--ui);outline-offset:0}
+.intaglio-controls[data-failed]{display:block}
+.intaglio-controls[data-failed]>:not(.intaglio-slider),.intaglio-controls[data-failed] input{display:none}
+.intaglio-controls[data-failed] .intaglio-slider{height:100%}
+@media (hover:hover){.intaglio-controls button:hover{background:var(--ui-hover)}}
+@media (prefers-reduced-motion:reduce){.intaglio-controls *{transition:none!important}}
+@media print{.intaglio-controls{display:none}}
 .intaglio-ink{fill:var(--intaglio-ink)}
 .intaglio-ink-2{fill:var(--intaglio-ink-2)}
 .intaglio-hair{fill:none;stroke:var(--intaglio-ink);stroke-width:.32;stroke-linejoin:round}

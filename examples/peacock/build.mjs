@@ -35,7 +35,9 @@ const live = liveScript({
   start: START,
   min: -70,
   max: 70,
-  idle: `${START} + 45 * Math.sin(t / 5)`,
+  duration: 22,
+  label: "Bearing of the light",
+  format: "degrees",
   ink: `{ size: 512, negative: ${negative} }`,
 });
 

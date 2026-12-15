@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { levelsPng, engravingSvg, grainSvg, pageHtml, plateHtml } from "../../kit/plate.mjs";
-import { wrap } from "../../scripts/inline.mjs";
+import { kitPath, liveScript } from "../../scripts/live.mjs";
 import { HEIGHT, OPTICS, WIDTH, inkAt, scene } from "./scene.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -25,73 +25,19 @@ for (const key of Object.keys(optics)) {
 const plates = inkAt(S, START, { size: 1400, negative, grain: GRAIN, optics });
 const t2 = performance.now();
 
-// The live plate: a worker builds the scene once, then for each hour lights it, prints both plates through their
-// grains and hands back a PNG of each, which the page swaps into the masks. The grain never moves, only the tone.
-const worker = `
-${wrap(join(HERE, "../../kit/intaglio.mjs"), "I")}
-${wrap(join(HERE, "../../kit/mezzotint.mjs"), "M")}
-${wrap(join(HERE, "scene.mjs"), "D")}
-const S = D.scene();
-const canvas = new OffscreenCanvas(S.G.w, S.G.h);
-const ctx = canvas.getContext("2d");
-postMessage({ ready: true });
-const png = async (levels) => {
-  ctx.putImageData(new ImageData(M.rgba(levels), S.G.w, S.G.h), 0, 0);
-  return canvas.convertToBlob({ type: "image/png" });
-};
-onmessage = async ({ data: { v } }) => {
-  const { key, paint } = D.inkAt(S, v, { size: 640, negative: ${negative}, grain: "${GRAIN}", optics: ${JSON.stringify(optics)} });
-  postMessage({ v, key: await png(key), paint: await png(paint) });
-};
-`;
-
-const live = `
-const svg = document.querySelector(".intaglio-svg");
-const images = { key: svg.querySelector('[data-layer="grain"]'), paint: svg.querySelector('[data-layer="paint"]') };
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const MIN = 5.2, MAX = 18.9;
-const printer = new Worker(URL.createObjectURL(new Blob([${JSON.stringify(worker)}], { type: "text/javascript" })));
-let ready = false, busy = false, visible = true, frame = 0, touched = -Infinity;
-const urls = {};
-let shown = ${START}, target = ${START}, drawn = ${START};
-printer.onmessage = ({ data }) => {
-  if (data.ready) ready = true;
-  else {
-    for (const layer of ["key", "paint"]) {
-      const next = URL.createObjectURL(data[layer]);
-      images[layer].setAttribute("href", next);
-      if (urls[layer]) URL.revokeObjectURL(urls[layer]);
-      urls[layer] = next;
-    }
-    drawn = data.v;
-    busy = false;
-  }
-  wake();
-};
-const tick = (now) => {
-  frame = 0;
-  if (!visible) return;
-  if (!still && now - touched > 4000) target = 12.05 + 6.85 * Math.sin(now / 1000 / 9 + ${Math.asin((START - 12.05) / 6.85)});
-  shown += (target - shown) * 0.06;
-  const behind = Math.abs(shown - drawn) > 0.01;
-  if (ready && !busy && behind) { busy = true; printer.postMessage({ v: shown }); }
-  if (!still || Math.abs(target - shown) > 0.01 || behind) frame = requestAnimationFrame(tick);
-};
-const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-const set = (v) => { target = Math.min(MAX, Math.max(MIN, v)); touched = performance.now(); wake(); };
-svg.addEventListener("pointermove", (e) => {
-  const r = svg.getBoundingClientRect();
-  set(MIN + ((e.clientX - r.left) / r.width) * (MAX - MIN));
+const live = liveScript({
+  kit: kitPath(HERE),
+  scene: join(HERE, "scene.mjs"),
+  grain: true,
+  frame: `(({ key, paint }) => ({ grain: key, paint }))(D.inkAt(S, v, { size: 640, negative: ${negative}, grain: "${GRAIN}", optics: ${JSON.stringify(optics)} }))`,
+  start: START,
+  min: 5.2,
+  max: 18.9,
+  duration: 28,
+  label: "Time of day",
+  format: "hour",
+  step: 0.25,
 });
-svg.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") set(target + 0.25);
-  else if (e.key === "ArrowLeft") set(target - 0.25);
-  else return;
-  e.preventDefault();
-});
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(svg);
-wake();
-`;
 
 // Two plates: the key in the theme's ink and the bridge in International Orange. On paper the orange goes down first
 // and the key prints its shading over it; the dark plate inks the light, so there the orange goes on top.

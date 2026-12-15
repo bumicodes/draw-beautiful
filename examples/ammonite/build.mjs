@@ -34,7 +34,9 @@ const live = liveScript({
   start: START,
   min: 0,
   max: 1,
-  idle: "0.5 - 0.5 * Math.cos(t / 3.6 + 1.1)",
+  duration: 11,
+  label: "Turn of the light",
+  format: "percent",
   sceneArgs: "{ ss: 2, coarse: 2 }",
   ink: `{ size: 700, negative: ${negative} }`,
 });

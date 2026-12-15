@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as I from "../../kit/intaglio.mjs";
 import { engravingSvg, pageHtml, plateHtml } from "../../kit/plate.mjs";
-import { wrap } from "../../scripts/inline.mjs";
+import { kitPath, liveScript } from "../../scripts/live.mjs";
 import { HEIGHT, WIDTH, inkAt, scene } from "./scene.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -24,47 +24,19 @@ const body = [
   `<path class="intaglio-ink" d="${S.marks}"/>`,
 ].join("");
 
-const live = `
-${wrap(join(HERE, "../../kit/intaglio.mjs"), "I")}
-${wrap(join(HERE, "scene.mjs"), "D")}
-const svg = document.querySelector(".intaglio-svg");
-const paths = Object.fromEntries([...svg.querySelectorAll("[data-layer]")].map((p) => [p.dataset.layer, p]));
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S = D.scene({ ss: 2 });
-let shown = ${START};
-let target = ${START};
-let touched = 0;
-let visible = true;
-let frame = 0;
-let drawn = 0;
-const draw = (h) => {
-  const ink = D.inkAt(S, h, { size: 640, negative: ${negative} });
-  for (const id in ink) paths[id].setAttribute("d", ink[id]);
-  drawn = h;
-};
-const tick = (now) => {
-  frame = 0;
-  if (!visible) return;
-  if (!still && now - touched > 4000) target = 8 + ((now / 1000 / 2.6 + ${START - 8}) % 9.5);
-  shown += (target - shown) * 0.12;
-  if (Math.abs(shown - drawn) > 0.004) draw(shown);
-  if (!still || Math.abs(target - shown) > 0.004) frame = requestAnimationFrame(tick);
-};
-const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-const set = (h) => { target = Math.min(17.5, Math.max(7.5, h)); touched = performance.now(); wake(); };
-svg.addEventListener("pointermove", (e) => {
-  const r = svg.getBoundingClientRect();
-  set(17.5 - ((e.clientX - r.left) / r.width) * 10);
+const live = liveScript({
+  kit: kitPath(HERE),
+  scene: join(HERE, "scene.mjs"),
+  ink: `{ size: 640, negative: ${negative} }`,
+  start: START,
+  min: 7.5,
+  max: 17.5,
+  duration: 26,
+  label: "Time of day",
+  format: "hour",
+  step: 0.25,
+  drag: -1,
 });
-svg.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") set(target - 0.25);
-  else if (e.key === "ArrowLeft") set(target + 0.25);
-  else return;
-  e.preventDefault();
-});
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(svg);
-wake();
-`;
 
 const html = pageHtml({
   title: "Torre di Pisa",

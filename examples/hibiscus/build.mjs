@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as I from "../../kit/intaglio.mjs";
 import { engravingSvg, pageHtml, plateHtml } from "../../kit/plate.mjs";
-import { wrap } from "../../scripts/inline.mjs";
+import { kitPath, liveScript } from "../../scripts/live.mjs";
 import { HEIGHT, WIDTH, inkAt, scene } from "./scene.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -25,50 +25,18 @@ const body = [
   `<path class="intaglio-ink-2" d="${S.marks.red}"/>`,
 ].join("");
 
-const live = `
-${wrap(join(HERE, "../../kit/intaglio.mjs"), "I")}
-${wrap(join(HERE, "scene.mjs"), "D")}
-const svg = document.querySelector(".intaglio-svg");
-const paths = Object.fromEntries([...svg.querySelectorAll("[data-layer]")].map((p) => [p.dataset.layer, p]));
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let S = null;
-let shown = ${START};
-let target = ${START};
-let drawn = ${START};
-let touched = 0;
-let visible = true;
-let frame = 0;
-const draw = (a) => {
-  const ink = D.inkAt(S, a, { size: 448, negative: ${negative} });
-  for (const id in ink) paths[id].setAttribute("d", ink[id]);
-  drawn = a;
-};
-const tick = (now) => {
-  frame = 0;
-  if (!visible) return;
-  if (!still && now - touched > 4000) target = ${START} + 50 * Math.sin(now / 1000 / 5);
-  shown += (target - shown) * 0.1;
-  if (Math.abs(shown - drawn) > 0.25) draw(shown);
-  if (!still || Math.abs(target - shown) > 0.25) frame = requestAnimationFrame(tick);
-};
-const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-const set = (a) => { target = Math.min(70, Math.max(-70, a)); touched = performance.now(); if (S) wake(); };
-svg.addEventListener("pointermove", (e) => {
-  const r = svg.getBoundingClientRect();
-  set(-70 + ((e.clientX - r.left) / r.width) * 140);
+const live = liveScript({
+  kit: kitPath(HERE),
+  scene: join(HERE, "scene.mjs"),
+  ink: `{ size: 448, negative: ${negative} }`,
+  start: START,
+  min: -70,
+  max: 70,
+  duration: 22,
+  label: "Bearing of the light",
+  format: "degrees",
+  step: 5,
 });
-svg.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") set(target + 5);
-  else if (e.key === "ArrowLeft") set(target - 5);
-  else return;
-  e.preventDefault();
-});
-requestIdleCallback(() => {
-  S = D.scene({ ss: 2 });
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(svg);
-  wake();
-});
-`;
 
 const html = pageHtml({
   title: "Hibiscus",

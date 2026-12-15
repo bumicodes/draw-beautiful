@@ -77,6 +77,16 @@ Each returns `{ point(u, v) → [p, n], triangles(), mask? }`. Hatch lines run a
 
 In `kit/plate.mjs` (Node only): `levelsPng(levels, w, h)` gives a greyscale PNG data URI of the ink levels (1 bit per cell for a hard dither, 8 otherwise), and `grainSvg({ width, height, href, id, ink = "intaglio-ink", layer = "grain" })` the body for `engravingSvg`: a `rect` of class `ink` seen through a luminance mask whose `<image data-layer="grain">` the live page swaps. For a colour mezzotint stack one per plate, each with its own `id`, `ink` class and `layer` (`examples/bridge/`: the key plate and an orange plate for the bridge).
 
+## Scenery
+
+`import * as K from "<skill>/kit/scenery.mjs"`. For a mezzotint with a whole place in it. Metres, z up. Builders push tagged solids onto an array: `K.block(out, x0, x1, y0, y1, z0, z1, mat)`, `sweep`, `kapota`, `loft`, `limb`, `ball`, `turned`, `pillar`, `pilaster`, `statue`, `mini`, `person(out, x, y, yaw, seed, { z, near, pull, carry, laden })` (wrapped cloth and bare chests, for the south before tailoring; `carry` is `"offering"`, `"goods"` or `""`), `elephant`, `pennant`, `palm`, `palmyra`, `screwpine`, `tree(out, x, y, z, h, spread, seed, { near, far, clear })`, and `gopuram({ storeys, base, wide, deep, bend, sides, finial, ... })`, which returns its solids and faces +x. `moved(solids, pos, yaw)` sets a built group in place. `K.tag(solid, mat, mesh)` tags your own.
+
+- A material is `{ base, tex, thin, gloss, glow, relief, depth }`: `base` how dark the stuff is, `tex` its grit (`stone`, `stucco`, `brick`, `paving`, `thatch`, `plank`, `cloth`, ...), `thin` cloth that lets light through, `glow` a flame. `relief: (s, z) => height` in metres carves a frieze into the surface without geometry: it turns the normals, so a raking sun picks it out.
+- `K.stage({ solids, casters, cam, focal, fog, lamps, reach, cloud, shelter, level, ripple, mirror, streak })` builds everything the hour doesn't change. `lamps` are `[x, y, z, power]`. A solid whose material has `water: true` reflects the rest.
+- `K.lit(S, { light, sun, ambient, lamp, fog, sky, deep, glitter, bloom })` is the tone at one moment, `K.printed(S, tone, { negative })` the grain, `K.sunAt(hours, latitude, declination)` the sun. Export them from the scene as `toneAt(S, v, { size })` and `printed`.
+- A face whose corners fall behind the eye is not drawn: start the ground a few metres in front of the camera.
+- Live: `liveScript({ grain: true, ...keyTones({ start, min, max, negative }), ... })` lights the plate once per quarter hour and mixes between.
+
 ## The scene module pattern
 
 ```js
@@ -103,4 +113,27 @@ export const inkAt = (S, light, { negative = false, size = 768 } = {}) => {
 };
 ```
 
-`build.mjs` renders `inkAt` once in Node into `<path class="intaglio-ink" data-layer="id" d="…">`, then inlines `wrap(intaglio.mjs, "I")` and `wrap(scene.mjs, "D")` with a small live loop that calls `D.inkAt` and sets each `d`. See `examples/sundial/build.mjs`.
+`build.mjs` renders `inkAt` once in Node into `<path class="intaglio-ink" data-layer="id" d="…">`, then gives `pageHtml` a `script` from `liveScript`. See `examples/sundial/build.mjs`.
+
+## Live
+
+```js
+import { kitPath, liveScript } from "../../scripts/live.mjs";
+
+const live = liveScript({
+  kit: kitPath(HERE),
+  scene: join(HERE, "scene.mjs"),
+  ink: `{ size: 640, negative: ${negative} }`,
+  start: 15, min: 6.5, max: 17.5,
+  duration: 24,
+  label: "Time of day",
+  format: "hour",
+  step: 0.25,
+});
+```
+
+- The plate: `grain: true` for a mezzotint (`inkAt` returns levels, not paths). `ink` is the third argument of `D.inkAt(S, v, ...)` and `sceneArgs` the argument of `D.scene(...)`, both as JS strings. `frame` replaces the whole call when the scene has another function or returns several grain layers (`{ [data-layer]: levels }`); it sees `S`, `v`, `I`, `D` and `M`. `setup` runs once after the scene is built, for caches. `quantize: n` snaps to n steps and keeps every frame (lines only).
+- The motion: `duration` is seconds from `min` to `max` at 1×. `mode` is `"sweep"`, `"loop"` or `"around"`. `autoplay: false` waits for the play button; reduced motion always does.
+- The controls: `label` names the scrubber. The look is `.intaglio-controls` in `INTAGLIO_CSS`, neutral on purpose; don't restyle it per plate. Speeds are 1×, 2×, 4× and ½×. `format` is `"hour"`, `"degrees"`, `"percent"` or a JS function string `(v, min, max) => text`. `step` is an arrow key's step. `drag: -1` when dragging right should lower the value.
+- From the page: `document.querySelector(".intaglio-svg").player` has `play()`, `pause()`, `seek(v)`, `value`, `drawn`, `playing` and `ready`.
+- Anything static must not carry a `data-layer` the frame doesn't return, and every id the frame returns needs an element with that `data-layer`.

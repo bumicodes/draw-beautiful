@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { engravingSvg, pageHtml, plateHtml } from "../../kit/plate.mjs";
 import { kitPath, liveScript } from "../../scripts/live.mjs";
-import { HEIGHT, WIDTH, inkAt, inkStatic, scene } from "./scene.mjs";
+import { ECL, HEIGHT, WIDTH, inkAt, inkStatic, scene, skyAt } from "./scene.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const theme = process.argv.includes("--dark") ? "dark" : "light";
@@ -58,10 +58,18 @@ const live = liveScript({
   start: START,
   min: START - 1,
   max: START + 1,
-  idle: `${START} + ((t / 60) % 2) - 0`,
+  duration: 120,
+  mode: "loop",
+  label: "Time of day",
+  // The hour the sun hand points to on the dial, noon at the top.
+  format: `(t) => {
+    const lam = ${skyAt(0).sun} + ${skyAt(1).sun - skyAt(0).sun} * t, turn = ${skyAt(1).rete} * t;
+    const x = Math.cos(lam), z = ${ECL.d / ECL.r} + Math.sin(lam);
+    const hand = Math.atan2(x * Math.cos(turn) - z * Math.sin(turn), x * Math.sin(turn) + z * Math.cos(turn));
+    const m = (Math.round((12 + (hand * 12) / Math.PI) * 12) * 5 + 1440) % 1440;
+    return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
+  }`,
   step: 1 / 48,
-  eps: 0.0004,
-  ease: 0.1,
   sceneArgs: "{ ss: 2 }",
   ink: `{ negative: ${negative} }`,
 });

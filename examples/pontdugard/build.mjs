@@ -29,15 +29,15 @@ const body = [
 ].join("");
 
 // The tour swings the sun from the morning light on the faces to the afternoon, when the shadow lies on the water.
-const mid = (MIN + MAX) / 2;
-const amp = (MAX - MIN) / 2 - 0.5;
 const live = liveScript({
   kit: kitPath(HERE),
   scene: join(HERE, "scene.mjs"),
   start: START,
   min: MIN,
   max: MAX,
-  idle: `${mid} - ${amp} * Math.cos(t / 9 + ${Math.acos((mid - START) / amp).toFixed(3)})`,
+  duration: 28,
+  label: "Time of day",
+  format: "hour",
   step: 0.25,
   ink: `{ size: 640, negative: ${negative} }`,
   quantize: 48,

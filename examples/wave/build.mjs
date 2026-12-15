@@ -40,10 +40,12 @@ const live = liveScript({
   start: START,
   min: 0,
   max: 1,
-  idle: "0.5 - 0.5 * Math.cos(t / 2.6)",
+  duration: 8,
+  label: "Curl of the wave",
+  format: "percent",
   sceneArgs: "{ ss: 2, coarse: 1.5 }",
-  ink: `{ size: 512, negative: ${negative}, coarse: 1.5 }`,
-  quantize: 40,
+  ink: `{ size: 400, negative: ${negative}, coarse: 2.5 }`,
+  quantize: 30,
 });
 
 const html = pageHtml({

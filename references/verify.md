@@ -16,12 +16,17 @@ qlmanage -t -s 1400 -o shots plate.pdf      # macOS preview; elsewhere pdftoppm 
 
 `--zoom` is in CSS px inside `.intaglio-figure` (the paper sheet). If a zoom capture fails while the live script is busy, retry with `--zoom-scale 3`.
 
-Measure live redraws with a `drive.mjs` actions file (eval strings belong in a file, not inline JSON):
+Check a live plate's controls, in both themes:
+
+```bash
+node scripts/drive.mjs examples/<name>/<name>.html --actions scripts/live-check.json
+```
+
+It presses everything a viewer would and prints `ok` or `FAIL` per rule (pausing holds, play carries on from there, hovering does nothing, the scrubber, dragging, the keys), how long a jump took to draw, and redraws a second. The console must be clean. In your own actions file, `document.querySelector(".intaglio-svg").player` has `seek(v)`, `pause()`, `drawn` and `ready` (eval strings belong in a file, not inline JSON):
 
 ```json
-[["wait", 1500],
- ["eval", "new Promise(done=>{const p=document.querySelector('[data-layer]');let n=0;const o=new MutationObserver(()=>n++);o.observe(p,{attributes:true});setTimeout(()=>{o.disconnect();done(n/3)},3000)})"],
- ["move", null, 0.8, 0.5], ["wait", 1500], ["shot", "shots/moved.png"]]
+[["until", "document.querySelector('.intaglio-svg').player.ready", 60000],
+ ["eval", "document.querySelector('.intaglio-svg').player.seek(16)"], ["wait", 2000], ["shot", "shots/at-16.png"]]
 ```
 
 ## Checklist
@@ -51,7 +56,8 @@ At 3–4×:
 | Radial fan on a disc | lathe profile includes its cap | drop the cap points, cover with a `disc` |
 | Lines show through a part | part not in `occlusion` solids | add it |
 | Speckle on a flat lit face | shadow acne | the kit offsets along the normal by 1.5 texels; raise `size` if it persists |
-| Live redraws under 12/s | too many samples or a big shadow map | live `size` 512, `step` 2, fewer layers, `ss: 2` |
+| Live redraws under 8/s, or a jump draws slowly | too many samples or a big shadow map | live `size` 512, `step` 2, fewer layers, `ss: 2`; then `quantize`, or key tones in `setup` for grain |
+| "The animation couldn't start here" | the worker threw while loading or building the scene; the console has the error | the scene module must import the kit only as `I` and `M`, and use nothing from Node |
 | PDF has two pages | something outside the sheet adds height (a page wrapper's margins, `pageHtml` instead of `printHtml`) | build the sheet with `printHtml`; `pdf.mjs` fails on any page count but the one expected |
 | PDF shows empty plate marks | the SVG was sized `width: auto` and has no intrinsic size | `printHtml` sizes each plate in mm from its viewBox; don't override `.intaglio-svg` width in print CSS |
 | A glow or tint prints as a hard-edged disc | a `mix-blend-mode` layer, rasterised by Chrome's PDF output | no blend modes in print; plain alpha over white |

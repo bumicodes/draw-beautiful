@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as I from "../../kit/intaglio.mjs";
 import { engravingSvg, pageHtml, plateHtml } from "../../kit/plate.mjs";
-import { wrap } from "../../scripts/inline.mjs";
+import { kitPath, liveScript } from "../../scripts/live.mjs";
 import { HEIGHT, NOW, WIDTH, frameAt, scene } from "./scene.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -26,52 +26,19 @@ const body = [
   `<path class="intaglio-ink" data-layer="moving" d="${f.moving}"/>`,
 ].join("");
 
-const live = `
-${wrap(join(HERE, "../../kit/intaglio.mjs"), "I")}
-${wrap(join(HERE, "scene.mjs"), "D")}
-const svg = document.querySelector(".intaglio-svg");
-const paths = [...svg.querySelectorAll("[data-layer]")];
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S = D.scene({ ss: 2 });
-const YEAR = 30000;
-let shown = D.NOW;
-let target = D.NOW;
-let touched = -Infinity;
-let visible = true;
-let frame = 0;
-let drawn = shown;
-let last = 0;
-const draw = (t) => {
-  const f = D.frameAt(S, t, { size: 560, negative: ${negative} });
-  for (const p of paths) p.setAttribute("d", f[p.dataset.layer]);
-  drawn = t;
-};
-const tick = (now) => {
-  frame = 0;
-  const dt = last ? Math.min(100, now - last) : 0;
-  last = now;
-  if (!visible) return;
-  if (!still && now - touched > 4000) target += dt / YEAR;
-  shown += (target - shown) * 0.1;
-  if (Math.abs(shown - drawn) > 0.0004) draw(shown);
-  if (!still || Math.abs(target - shown) > 0.0004) frame = requestAnimationFrame(tick);
-  else last = 0;
-};
-const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-const set = (t) => { target = t; touched = performance.now(); wake(); };
-svg.addEventListener("pointermove", (e) => {
-  const r = svg.getBoundingClientRect();
-  set(D.NOW + ((e.clientX - r.left) / r.width) * 2);
+const live = liveScript({
+  kit: kitPath(HERE),
+  scene: join(HERE, "scene.mjs"),
+  frame: `D.frameAt(S, v, { size: 560, negative: ${negative} })`,
+  start: NOW,
+  min: NOW,
+  max: NOW + 4,
+  duration: 120,
+  mode: "loop",
+  label: "Date",
+  format: `(v) => new Date(Date.UTC(2000, 0, 1, 12) + v * 365.25 * 864e5).toLocaleDateString("en", { month: "short", year: "numeric" })`,
+  step: 7 / 365.25,
 });
-svg.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") set(target + 7 / 365.25);
-  else if (e.key === "ArrowLeft") set(target - 7 / 365.25);
-  else return;
-  e.preventDefault();
-});
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; last = 0; if (visible) wake(); }).observe(svg);
-wake();
-`;
 
 const html = pageHtml({
   title: "The Orrery",

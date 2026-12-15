@@ -31,7 +31,9 @@ const live = liveScript({
   start: START,
   min: 13,
   max: 17.95,
-  idle: `15.65 + 1.75 * Math.sin(t / 6 + ${Math.asin((START - 15.65) / 1.75).toFixed(3)})`,
+  duration: 22,
+  label: "Time of day",
+  format: "hour",
   step: 0.1,
   ink: `{ size: 1024, negative: ${negative} }`,
 });

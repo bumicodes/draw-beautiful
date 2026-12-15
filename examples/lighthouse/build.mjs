@@ -40,9 +40,10 @@ const live = liveScript({
   start: START,
   min: 0,
   max: 2 * Math.PI,
-  wrapAround: true,
-  idle: `(${START} + t * 0.45) % (2 * Math.PI)`,
-  ease: 0.12,
+  duration: 14,
+  mode: "around",
+  label: "Bearing of the beam",
+  format: `(v) => Math.round((v * 180) / Math.PI) + "°"`,
   sceneArgs: "{ ss: 2, coarse: 1.4 }",
   ink: `{ size: 512, negative: ${negative} }`,
 });

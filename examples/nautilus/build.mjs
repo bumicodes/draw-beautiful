@@ -84,7 +84,9 @@ const live = liveScript({
   start: START,
   min: 0,
   max: 1,
-  idle: "0.5 - 0.5 * Math.cos(t / 3.2)",
+  duration: 10,
+  label: "Sweep of the lamp",
+  format: "percent",
   sceneArgs: "{ ss: 2, coarse: 1.6 }",
   ink: `{ size: 512, negative: ${negative} }`,
 });
