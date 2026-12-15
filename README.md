@@ -19,7 +19,7 @@
 
 ---
 
-Ask Claude for an engraving and Draw beautiful builds the subject as real surfaces in 3D, lights it with one sun, casts true shadows, and engraves the result as swelling burin lines: contour hatching that follows the form, cross-hatching in the darks, a ruled sky that stops short of the subject. It frames the picture as a bank-note plate with a guilloche border and a lettered title tablet, then makes it move calmly. The sun crosses the sky, or a part turns.
+Ask Claude for an engraving and Draw beautiful builds the subject as real surfaces in 3D, lights it with one sun, casts true shadows, and engraves the result as swelling burin lines: contour hatching that follows the form, cross-hatching in the darks, a ruled sky that stops short of the subject. It frames the picture as a bank-note plate with a guilloche border and a lettered title tablet, then makes it move calmly. The sun crosses the sky, or a part turns. A control bar under the plate plays, pauses and scrubs it, and it stays where you put it.
 
 Nothing is filled with grey. The kit measures how dark each point is and turns that into line width, so the shading is true to the light.
 
@@ -120,6 +120,51 @@ The same lit 3D model printed in grain instead of lines: tone is the density of 
   <tr>
     <td><sub><b>whaleshark</b>: a 10.5 m whale shark seen from above, drawn to the proportions of a reference photo. Sunlight comes down through the surface in a net of caustics that drifts over its back, and the water swallows it with depth.</sub></td>
     <td><sub><b>ship42</b>: the nose of Starship's Ship 42, every tile edge, flap and port traced off a photo and cast back onto the 3D hull. The light swings round the nose, so the tiles, the steel and the flap trade light and shade.</sub></td>
+  </tr>
+</table>
+
+### India in its prime
+
+Nine places in India, each at its height, from the Great Stupa at Sanchi in the 1st century BCE to Jai Singh's sundial in 1734. Each is a mezzotint of a 3D model lit by the real sun over the site through one day. Where too little stands, as at Nalanda, Hampi and Poompuhar, the plate is a reconstruction from excavations, travellers' accounts and the buildings that survive, not a record; each `scene.mjs` says what is documented and what is guessed.
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/brihadeeswara.webp" alt="A mezzotint of the Brihadeeswara temple at Thanjavur as finished in 1010: a granite pyramid of thirteen tiers over a two-storeyed wall, crowned by an eight-sided dome, pilgrims and an elephant small in the paved court."></td>
+    <td width="50%"><img src=".github/assets/ranikivav.webp" alt="A mezzotint of Rani ki Vav at Patan: long flights of steps falling westward between terraced walls of carved figures, under pillared pavilions, to the round well shaft."></td>
+  </tr>
+  <tr>
+    <td><sub><b>brihadeeswara</b>: the great temple at Thanjavur as Rajaraja I finished it in 1010, before the later shrines. Sources give its height as anything from 59.8 to 65.8 m; it is drawn at 62.</sub></td>
+    <td><sub><b>ranikivav</b>: the queen's stepwell at Patan, 11th century. The corridor lies along the April sun, so the light catches the well first and works down the stairs.</sub></td>
+  </tr>
+  <tr>
+    <td><img src=".github/assets/nalanda.webp" alt="A mezzotint reconstruction of Nalanda about 640 on a misty morning: Temple 3 with its spire behind a lotus pool, more spires up the avenue, monasteries with tiled eaves on the other side."></td>
+    <td><img src=".github/assets/jantarmantar.webp" alt="A mezzotint of the great Samrat Yantra at Jaipur: a wall shaped as a right triangle aimed at the celestial pole, a stair to a little kiosk on top, between two curved marble scales that catch its shadow."></td>
+  </tr>
+  <tr>
+    <td><sub><b>nalanda</b>: the monastery about 640, when Xuanzang studied there. The plan follows the excavations; everything above the broken walls is a reconstruction after Bodh Gaya.</sub></td>
+    <td><sub><b>jantarmantar</b>: Jai Singh's great sundial, new in 1734, at its documented size and angle. Its shadow tells the true solar time to within a minute wherever the scale shows.</sub></td>
+  </tr>
+  <tr>
+    <td><img src=".github/assets/sanchi.webp" alt="A mezzotint of the Great Stupa at Sanchi: the carved southern gateway with lion capitals and three scrolled beams before the plastered dome in its railing, Ashoka's lion pillar beside it."></td>
+    <td><img src=".github/assets/poompuhar.webp" alt="A mezzotint of the harbour of Poompuhar at sunrise: two-masted ships at anchor in the river mouth, lighters and rafts, tiled houses along the beach, a beacon tower and porters among bales."></td>
+  </tr>
+  <tr>
+    <td><sub><b>sanchi</b>: the Great Stupa at the end of the 1st century BCE, the south gateway and Ashoka's pillar in a winter afternoon sun.</sub></td>
+    <td><sub><b>poompuhar</b>: the Chola port at the mouth of the Kaveri, imagined from Sangam poems, coins and the diggings at Kilaiyur, at a February sunrise.</sub></td>
+  </tr>
+  <tr>
+    <td><img src=".github/assets/hampi.webp" alt="A mezzotint of the Virupaksha temple's great tower seen up the bazaar of Hampi: arcaded houses on both sides, a temple car, an elephant, stalls and a crowd."></td>
+    <td><img src=".github/assets/halebidu.webp" alt="A mezzotint of the Hoysaleswara temple at Halebidu: two star-shaped shrines with carved friezes and the towers they were meant to carry, an elephant and a crowd in the court."></td>
+  </tr>
+  <tr>
+    <td><sub><b>hampi</b>: the bazaar about 1520, after Domingo Paes, who saw it. The tower, the colonnades' lower halves and the hills still stand; the rest is reconstructed.</sub></td>
+    <td><sub><b>halebidu</b>: the Hoysaleswara about 1200. Whether its towers fell or were never finished is disputed; they are drawn after Somanathapura.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src=".github/assets/meenakshi.webp" alt="A mezzotint of the Golden Lotus Tank at Madurai by night: the great south gateway tower over the pillared colonnade and striped steps, and oil lamps burning round the water."></td>
+  </tr>
+  <tr>
+    <td colspan="2"><sub><b>meenakshi</b>: the Golden Lotus Tank about 1705 on the night of Karthigai, the feast of lamps, after Linnaeus Tripe's photograph of 1858.</sub></td>
   </tr>
 </table>
 
@@ -234,6 +279,15 @@ Each example is a `scene.mjs` (the model and the surfaces) and a `build.mjs` tha
 | [`satellite`](examples/satellite) | A geostationary satellite whose wings track the sun through a day over the Earth's limb. The reference for moving parts on a lit body and night-side shading. | `node examples/satellite/build.mjs` |
 | [`kukulcan`](examples/kukulcan) | El Castillo at Chichén Itzá on the spring equinox: nine terraces, four stairs of 91 steps, turned 17° off the compass. Late in the afternoon the terrace corners cast a sawtooth on the north stair's balustrade, and the triangles of light form the serpent coming down to its carved head. The reference for an effect that comes from the shadow map alone. | `node examples/kukulcan/build.mjs` |
 | [`chandbaori`](examples/chandbaori) | The Chand Baori stepwell at Abhaneri seen from its rim: 13 storeys of zigzag steps, built procedurally down to every tread, falling 20 m to green water below a pavilion of galleries and balconies. The rim's shadow and each step's own shadow sweep the terraces through a day at 27° N. The reference for repetitive geometry and exact small shadows. | `node examples/chandbaori/build.mjs` |
+| [`brihadeeswara`](examples/brihadeeswara) | The Brihadeeswara at Thanjavur as finished in 1010, without the later shrines: thirteen tiers of little shrines over a two-storey wall, pilgrims and an elephant in the court, the sun raking the granite through the day. The reference for a Chola tower and for mouldings carried round a stepped plan. | `node examples/brihadeeswara/build.mjs` |
+| [`ranikivav`](examples/ranikivav) | Rani ki Vav at Patan, looking west down its stepped corridor: carved terraces, pillared pavilions, partly restored, and the round shaft at the end, as April light works down the stairs. The reference for mitred mouldings and trimmed shadow casters. | `node examples/ranikivav/build.mjs` |
+| [`nalanda`](examples/nalanda) | Nalanda about 640, a reconstruction: the plan follows the excavations, the spires are guesses after Bodh Gaya. Temples and monasteries face each other across the avenue, and a ground mist burns off as the sun climbs. The reference for fog that changes with the hour. | `node examples/nalanda/build.mjs` |
+| [`jantarmantar`](examples/jantarmantar) | The great Samrat Yantra at Jaipur, new in 1734: the gnomon's shadow crosses two marble quadrants and reads the solar hour to within a minute (`--check` measures it). The reference for a shadow that must be exact, lit live over key tones. | `node examples/jantarmantar/build.mjs` |
+| [`sanchi`](examples/sanchi) | The Great Stupa at Sanchi, late 1st century BCE: the carved south gateway and Ashoka's lion pillar against the plain dome, under a moving winter sun. The reference for relief carved in a wall's own coordinates and for railings along any path. | `node examples/sanchi/build.mjs` |
+| [`poompuhar`](examples/poompuhar) | The Chola harbour of Poompuhar at the mouth of the Kaveri in the early centuries CE, at a February sunrise, mezzotint: two-masted ships at anchor, lighters and rafts at a brick platform, a beacon, and porters among the bales. Nearly all imagined from Sangam poems, coins and the diggings at Kilaiyur; the comments say which is which. | `node examples/poompuhar/build.mjs` |
+| [`hampi`](examples/hampi) | The bazaar of the Virupaksha temple at Hampi about 1520, looking up the street to the great tower, mezzotint: arcaded houses, a temple car, an elephant and a crowd, after Domingo Paes' account. | `node examples/hampi/build.mjs` |
+| [`halebidu`](examples/halebidu) | The Hoysaleswara temple at Halebidu about 1200, mezzotint: two star-shaped shrines with their carved friezes and the towers they were meant to carry, drawn after Somanathapura, under a raking afternoon sun. The reference for carved relief and for `keyTones`. | `node examples/halebidu/build.mjs` |
+| [`meenakshi`](examples/meenakshi) | The Golden Lotus Tank of the Meenakshi temple at Madurai about 1705, on the night of Karthigai, mezzotint: the south gopuram over the colonnade, the day going down and rows of oil lamps taking over round the water. The reference for lamplight and still water. | `node examples/meenakshi/build.mjs` |
 | [`pontdugard`](examples/pontdugard) | The Pont du Gard at its real dimensions, three tiers of 6, 11 and 35 arches receding over the Gardon, mirrored in the river as the sun crosses a summer day at 43.9° N. The reference for a long receding structure, terrain and reflections in water. | `node examples/pontdugard/build.mjs` |
 
 ## How it works
@@ -246,10 +300,11 @@ draw-beautiful/
 ├── kit/
 │   ├── intaglio.mjs    the engine: camera, surfaces, occlusion, shadows, hatching, ink, guilloche
 │   ├── mezzotint.mjs   grain instead of lines: G-buffer, height fog, film grain
+│   ├── scenery.mjs     stock and light for big outdoor mezzotints: buildings, people, trees, sun, lamps, water
 │   └── plate.mjs       the artboard: guilloche frame, title tablet, paper and plate mark, themes
 ├── references/         craft.md (the engraver's vocabulary), kit.md (API), verify.md (checks)
-├── scripts/            capture.mjs, drive.mjs, pdf.mjs (headless Chrome), inline.mjs (standalone pages)
-└── examples/           thirty-two complete plates
+├── scripts/            capture.mjs, drive.mjs, pdf.mjs (headless Chrome), inline.mjs, live.mjs (the player)
+└── examples/           forty-one complete plates
 ```
 
 ## Requirements
